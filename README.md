@@ -69,3 +69,42 @@ Using:
 ## ▶️ Running Locally
 
 ### Backend
+
+
+---
+
+## 🎯 Vision
+This project aims to become a practical cybersecurity toolkit that helps:
+- developers
+- cybersecurity students
+- security analysts
+- businesses
+
+understand and improve their web security posture.
+
+---
+
+## ✨ Future Enhancements
+- Google Safe Browsing / PhishTank integration
+- Broken link scanner
+- Website uptime monitor
+- Report PDF export
+- Auth + saved dashboards
+- Deployment to cloud
+
+---
+
+## 👤 Author
+**Sahil (Intel Agent Creator)**  
+MS Cybersecurity • Builder • Security Enthusiast
+
+---
+
+## ⭐ Support
+If you like this project:
+- ⭐ Star the repo  
+- 🧠 Share it
+- 🛡️ Use it to protect the web 😎
+
+---
+

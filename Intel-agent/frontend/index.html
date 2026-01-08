@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Intel Agent 🛡️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+
+body{
+  background: radial-gradient(circle at top,#0f172a,#020617);
+  color:white;
+  margin:0;
+  font-family:"Segoe UI",sans-serif;
+}
+
+.container{
+  max-width:1200px;
+  margin:auto;
+  padding:25px;
+}
+
+h1{
+  font-size:2.5rem;
+  margin-bottom:5px;
+}
+
+.tagline{
+  color:#9ca3af;
+  margin-bottom:15px;
+}
+
+.card{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.15);
+  padding:20px;
+  margin-top:15px;
+  border-radius:18px;
+  backdrop-filter:blur(18px);
+  transition:.2s;
+}
+
+.card:hover{
+  border-color:#4b5563;
+}
+
+.card-title{
+  font-size:1.3rem;
+  margin-bottom:6px;
+}
+
+input{
+  width:100%;
+  padding:14px;
+  font-size:1rem;
+  border-radius:12px;
+  border:1px solid #374151;
+  background:#020617;
+  color:white;
+}
+
+button{
+  padding:12px 16px;
+  border-radius:10px;
+  background:#2563eb;
+  border:none;
+  margin-top:10px;
+  cursor:pointer;
+}
+
+button:hover{background:#1d4ed8}
+
+.green{color:#4ade80}
+.yellow{color:#eab308}
+.red{color:#ef4444}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+}
+
+.label{color:#9ca3af;font-size:.8rem}
+.value{font-size:1rem}
+
+/* Score Gauge */
+.score-row{
+  display:flex;
+  gap:25px;
+  align-items:center;
+}
+
+.score-circle{
+  --angle:0deg;
+  width:160px;
+  height:160px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:conic-gradient(#22c55e var(--angle),#1f2937 var(--angle));
+}
+
+.mid{background:conic-gradient(#facc15 var(--angle),#1f2937 var(--angle))}
+.bad{background:conic-gradient(#ef4444 var(--angle),#1f2937 var(--angle))}
+
+.score-center{
+  width:118px;
+  height:118px;
+  background:#020617;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.8rem;
+  font-weight:900;
+}
+
+.item{
+  background:#020617;
+  border-radius:10px;
+  padding:10px;
+  border:1px solid #1f2937;
+  margin-top:8px;
+}
+
+.meta{
+  display:flex;
+  justify-content:space-between;
+}
+
+.badge{
+  padding:6px 9px;
+  border-radius:10px;
+}
+
+.low{background:#065f46}
+.medium{background:#78350f}
+.high{background:#7f1d1d}
+
+.safeBox{color:#4ade80;font-size:1.4rem}
+.suspBox{color:#facc15;font-size:1.4rem}
+.harmBox{color:#ef4444;font-size:1.4rem}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Intel Agent 🛡️</h1>
+<div class="tagline">Advanced Website Security Intelligence Dashboard</div>
+
+
+<!-- Website Scan -->
+<div class="card">
+<div class="card-title">Scan a Website</div>
+
+<input id="urlInput" placeholder="Enter website e.g. google.com">
+
+<button onclick="scan()">Run Scan</button>
+</div>
+
+
+<!-- Website Overview -->
+<div class="card">
+<div class="card-title">Website Overview</div>
+
+<div class="grid">
+<div>
+<div class="label">Title</div>
+<div id="title" class="value">—</div>
+</div>
+
+<div>
+<div class="label">Status Code</div>
+<div id="status" class="value">—</div>
+</div>
+
+<div>
+<div class="label">Description</div>
+<div id="desc" class="value">—</div>
+</div>
+
+<div>
+<div class="label">Content Size</div>
+<div id="size" class="value">—</div>
+</div>
+</div>
+</div>
+
+
+<!-- Score -->
+<div class="card">
+<div class="card-title">Security Score</div>
+
+<div class="score-row">
+<div id="circle" class="score-circle">
+<div id="score" class="score-center">—</div>
+</div>
+
+<div>
+<div class="label">Grade</div>
+<div id="grade" style="font-size:1.4rem">—</div>
+
+<div class="label" style="margin-top:10px">Assessment</div>
+<div id="explain" style="color:#9ca3af">—</div>
+</div>
+</div>
+</div>
+
+
+<!-- Headers -->
+<div class="card">
+<div class="card-title">Security Headers</div>
+<div id="security">—</div>
+</div>
+
+
+<!-- SSL -->
+<div class="card">
+<div class="card-title">SSL / Certificate</div>
+<div id="ssl">—</div>
+</div>
+
+
+<!-- Tech -->
+<div class="card">
+<div class="card-title">Technology Stack</div>
+<div id="tech">—</div>
+</div>
+
+
+<!-- Advanced -->
+<div class="card">
+<div class="card-title">Advanced Intelligence</div>
+
+<div class="grid">
+<div>
+<div class="label">HTTP Version</div>
+<div id="http" class="value">—</div>
+</div>
+
+<div>
+<div class="label">CDN Provider</div>
+<div id="cdn" class="value">—</div>
+</div>
+
+<div>
+<div class="label">Server IP</div>
+<div id="ip" class="value">—</div>
+</div>
+
+<div>
+<div class="label">Cookies</div>
+<div id="cookies" class="value">—</div>
+</div>
+</div>
+</div>
+
+
+<!-- LINK SAFETY TOOL -->
+<div class="card">
+<div class="card-title">Link Safety Checker 🔍</div>
+
+<input id="safeInput" placeholder="Enter a link to verify">
+<button onclick="checkLink()">Check Safety</button>
+
+<div id="safeResult" style="margin-top:10px;font-size:1.2rem;">—</div>
+<div id="reasonBox"></div>
+</div>
+
+
+<!-- HISTORY -->
+<div class="card">
+<div class="card-title">Scan History</div>
+<div id="history">Loading…</div>
+</div>
+
+</div>
+
+
+<script>
+const API="http://127.0.0.1:8000";
+
+
+/* WEBSITE SCAN */
+async function scan(){
+const url=document.getElementById("urlInput").value;
+const res=await fetch(`${API}/scan`,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({url})
+});
+const d=await res.json();
+
+document.getElementById("title").innerText=d.title;
+document.getElementById("status").innerText=d.status_code;
+document.getElementById("desc").innerText=d.description||"—";
+document.getElementById("size").innerText=d.content_length+" bytes";
+
+renderScore(d);
+renderHeaders(d.security_analysis);
+renderSSL(d.ssl_information);
+renderTech(d.tech_stack);
+renderAdvanced(d.advanced_security);
+loadHistory();
+}
+
+
+/* SCORE */
+function renderScore(d){
+let s=d.security_score||0;
+document.getElementById("score").innerText=s;
+document.getElementById("grade").innerText=d.security_grade;
+document.getElementById("explain").innerText=d.explanation;
+
+let c=document.getElementById("circle");
+c.style.setProperty("--angle",`${s*3.6}deg`);
+c.className="score-circle";
+if(s<50)c.classList.add("bad");
+else if(s<80)c.classList.add("mid");
+}
+
+
+/* HEADERS */
+function renderHeaders(sec){
+let html="";
+sec.present_headers.forEach(h=>{
+html+=`<div class="item"><div class="meta"><div>${h.header}</div><span class="badge low">Present</span></div>${h.description}</div>`;
+});
+sec.missing_headers.forEach(h=>{
+html+=`<div class="item"><div class="meta"><div>${h.header}</div><span class="badge ${h.risk==="HIGH"?"high":h.risk==="MEDIUM"?"medium":"low"}">${h.risk}</span></div>${h.description}</div>`;
+});
+document.getElementById("security").innerHTML=html||"—";
+}
+
+
+/* SSL */
+function renderSSL(ssl){
+if(!ssl.https_supported){
+document.getElementById("ssl").innerText="No HTTPS Detected";
+return;
+}
+document.getElementById("ssl").innerHTML=
+`<b>Issuer:</b> ${ssl.issuer}<br>
+<b>Valid Until:</b> ${ssl.valid_to}<br>
+<b>Days Remaining:</b> ${ssl.days_remaining}`;
+}
+
+
+/* Tech */
+function renderTech(t){
+document.getElementById("tech").innerText=t.tech_detected?t.technologies.join(", "):"None detected";
+}
+
+
+/* Advanced */
+function renderAdvanced(a){
+document.getElementById("http").innerText=a.http_version;
+document.getElementById("cdn").innerText=a.cdn;
+document.getElementById("ip").innerText=a.network.ip;
+document.getElementById("cookies").innerText=
+`Secure: ${a.cookies.secure} | HttpOnly: ${a.cookies.http_only} | SameSite: ${a.cookies.samesite}`;
+}
+
+
+/* HISTORY */
+async function loadHistory(){
+let r=await fetch(`${API}/history`);
+let h=await r.json();
+let html="";
+h.forEach(x=>{
+html+=`<div class="item"><div class="meta"><div>${x.url}</div>
+<span class="badge ${x.score>=80?"low":x.score>=50?"medium":"high"}">${x.score}/100</span></div>
+<div class="label">Risk: ${x.risk} | Grade: ${x.grade}</div></div>`;
+});
+document.getElementById("history").innerHTML=html||"No scans yet";
+}
+
+
+/* LINK SAFETY CHECKER */
+async function checkLink(){
+const link=document.getElementById("safeInput").value;
+const res=await fetch(`${API}/check_url`,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({url:link})
+});
+const d=await res.json();
+
+let box=document.getElementById("safeResult");
+let reason=document.getElementById("reasonBox");
+reason.innerHTML="";
+
+if(d.verdict==="SAFE"){
+box.className="safeBox";
+box.innerText="🟢 SAFE — This link appears safe";
+}
+else if(d.verdict==="SUSPICIOUS"){
+box.className="suspBox";
+box.innerText="🟡 SUSPICIOUS — Be careful!";
+}
+else{
+box.className="harmBox";
+box.innerText="🔴 HARMFUL — Do NOT trust this link!";
+}
+
+if(d.reasons && d.reasons.length>0){
+d.reasons.forEach(r=>{
+reason.innerHTML+=`<div class="item">${r}</div>`;
+});
+}
+}
+
+loadHistory();
+</script>
+
+</body>
+</html>
